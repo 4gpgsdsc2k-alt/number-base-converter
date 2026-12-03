@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6d28d9">
+<meta name="description" content="เว็บไซต์แปลงเลขฐาน 2 เป็นเลขฐาน 10 และเลขฐาน 10 เป็นเลขฐาน 2 ใช้งานฟรี">
+<title>ตัวแปลงเลขฐาน | Binary ⇄ Decimal</title>
+<style>
+:root{color-scheme:light;--purple:#6d28d9;--violet:#a855f7;--ink:#24133f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(145deg,#f5f0ff,#eee5ff 55%,#faf7ff);color:var(--ink);padding:24px 14px}
+main{max-width:560px;margin:0 auto}.hero{background:linear-gradient(130deg,#4c1d95,#7c3aed,#c084fc);color:white;text-align:center;border-radius:25px;padding:28px 18px;box-shadow:0 12px 30px #6d28d933}.logo{font-size:42px}.hero h1{font-size:27px;margin:6px 0}.hero p{margin:5px 0 0;opacity:.9}
+.tabs{display:flex;gap:10px;margin:18px 0}.tab,.action{border:0;border-radius:13px;padding:13px 15px;font-weight:700;font-size:15px;cursor:pointer}.tab{flex:1;background:#ede9fe;color:#6d28d9}.tab.active,.action{background:linear-gradient(100deg,#6d28d9,#a855f7);color:white}
+.panel{background:white;border:1px solid #e9ddff;border-radius:20px;padding:19px;margin:13px 0;box-shadow:0 7px 22px #4c1d950c}
+label{display:block;font-weight:750;margin:5px 0 9px}.hint{font-size:12px;color:#806b9c;font-weight:500}
+input{width:100%;padding:14px;border:2px solid #c4b5fd;border-radius:12px;font-size:19px;outline:none;color:#24133f;background:#fcfaff}input:focus{border-color:#7c3aed;box-shadow:0 0 0 3px #7c3aed20}
+.action{width:100%;margin-top:12px}.arrow{text-align:center;color:#9b7bc6;font-size:22px;margin:8px}
+.result{background:#f4edff;border-radius:15px;padding:16px;color:#4c1d95;overflow-wrap:anywhere}.result small{display:block;font-weight:700}.result strong{display:block;font-size:30px;margin-top:7px}
+.error{color:#b42318;font-size:13px;min-height:20px;margin-top:8px}.secondary{width:100%;border:1px solid #d8c7fa;background:#f7f2ff;color:#6d28d9;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;margin-top:10px}
+.examples{font-size:14px;line-height:1.9;color:#5c4778}.examples b{color:#4c1d95}
+#guide{display:none;line-height:1.8}.footer{text-align:center;color:#8b75a7;font-size:12px;padding:18px}
+@media(min-width:600px){body{padding-top:42px}.hero{padding:34px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="logo">💜</div><h1>ตัวแปลงเลขฐาน</h1><p>NUMBER BASE CONVERTER · BINARY ⇄ DECIMAL</p></header>
+<nav class="tabs" aria-label="เมนู"><button class="tab active" id="convertTab">แปลงเลขฐาน</button><button class="tab" id="guideTab">วิธีใช้งาน</button></nav>
+<section id="converter">
+<div class="panel">
+<label for="binary">เลขฐาน 2 <span class="hint">(Binary · ใช้ 0 และ 1)</span></label>
+<input id="binary" inputmode="numeric" autocomplete="off" placeholder="ตัวอย่าง 1010" aria-label="กรอกเลขฐาน 2">
+<button class="action" id="toDecimal">แปลงเป็นเลขฐาน 10 ↓</button>
+<div class="arrow">⇅</div>
+<label for="decimal">เลขฐาน 10 <span class="hint">(Decimal · ใช้ 0–9)</span></label>
+<input id="decimal" inputmode="numeric" autocomplete="off" placeholder="ตัวอย่าง 10" aria-label="กรอกเลขฐาน 10">
+<button class="action" id="toBinary">แปลงเป็นเลขฐาน 2 ↑</button>
+</div>
+<div class="panel">
+<div class="result" aria-live="polite"><small>✨ ผลลัพธ์</small><strong id="result">—</strong><span id="description">รอการแปลงตัวเลข</span></div>
+<div class="error" id="error" role="alert"></div>
+<button class="secondary" id="copy">คัดลอกผลลัพธ์</button>
+<button class="secondary" id="clear">↻ ล้างข้อมูลทั้งหมด</button>
+</div>
+<div class="panel examples"><b>📚 ตัวอย่างการแปลง</b><br>1010 (ฐาน 2) = 10 (ฐาน 10)<br>11001 (ฐาน 2) = 25 (ฐาน 10)<br>100000 (ฐาน 2) = 32 (ฐาน 10)</div>
+</section>
+<section class="panel" id="guide"><h2>📖 วิธีใช้งาน</h2><p><b>ฐาน 2 → ฐาน 10</b><br>กรอกตัวเลข 0 และ 1 ในช่องเลขฐาน 2 แล้วกดปุ่มแปลงเป็นเลขฐาน 10</p><p><b>ฐาน 10 → ฐาน 2</b><br>กรอกจำนวนเต็มไม่ติดลบในช่องเลขฐาน 10 แล้วกดปุ่มแปลงเป็นเลขฐาน 2</p><p><b>คัดลอกผลลัพธ์</b><br>กดปุ่มคัดลอกเพื่อนำตัวเลขไปใช้งาน</p><p><b>ล้างข้อมูล</b><br>กดปุ่มล้างข้อมูลทั้งหมดเพื่อเริ่มต้นใหม่</p></section>
+<footer class="footer">💜 Number Base Converter · Purple Edition</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let last='';
+function show(value,label){last=value;$('result').textContent=value;$('description').textContent=label;$('error').textContent='';}
+$('toDecimal').addEventListener('click',()=>{const s=$('binary').value.trim();if(!/^[01]+$/.test(s)){$('error').textContent='กรุณากรอกเลขฐาน 2 ให้ถูกต้อง (0 หรือ 1 เท่านั้น)';return;}const v=BigInt('0b'+s).toString(10);$('decimal').value=v;show(v,'ผลลัพธ์เลขฐาน 10 (Decimal) 💜');});
+$('toBinary').addEventListener('click',()=>{const s=$('decimal').value.trim();if(!/^\d+$/.test(s)){$('error').textContent='กรุณากรอกเลขฐาน 10 เป็นจำนวนเต็มไม่ติดลบ';return;}const v=BigInt(s).toString(2);$('binary').value=v;show(v,'ผลลัพธ์เลขฐาน 2 (Binary) 💜');});
+$('clear').addEventListener('click',()=>{$('binary').value='';$('decimal').value='';$('result').textContent='—';$('description').textContent='รอการแปลงตัวเลข';$('error').textContent='';last='';});
+$('copy').addEventListener('click',async()=>{if(!last){$('error').textContent='ยังไม่มีผลลัพธ์ให้คัดลอก';return;}try{await navigator.clipboard.writeText(last);$('description').textContent='คัดลอกผลลัพธ์แล้ว 💜';}catch(e){$('error').textContent='ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความผลลัพธ์';}});
+$('binary').addEventListener('keydown',e=>{if(e.key==='Enter')$('toDecimal').click();});
+$('decimal').addEventListener('keydown',e=>{if(e.key==='Enter')$('toBinary').click();});
+function tab(which){const guide=which==='guide';$('converter').style.display=guide?'none':'block';$('guide').style.display=guide?'block':'none';$('convertTab').classList.toggle('active',!guide);$('guideTab').classList.toggle('active',guide);}
+$('convertTab').addEventListener('click',()=>tab('convert'));$('guideTab').addEventListener('click',()=>tab('guide'));
+</script>
+</body>
+</html>
